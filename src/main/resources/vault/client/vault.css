@@ -1,0 +1,682 @@
+/* Bundled fonts, so the app looks the same on a machine that has neither installed.
+   Plus Jakarta Sans is the body face; Space Grotesk is for headings and the big numbers.
+   Both are licensed under the SIL Open Font License; the licence files sit beside them. */
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("fonts/PlusJakartaSans-Regular.ttf");
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("fonts/PlusJakartaSans-Medium.ttf");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("fonts/PlusJakartaSans-SemiBold.ttf");
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("fonts/PlusJakartaSans-Bold.ttf");
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("fonts/SpaceGrotesk-Regular.ttf");
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("fonts/SpaceGrotesk-Medium.ttf");
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("fonts/SpaceGrotesk-Bold.ttf");
+    font-weight: bold;
+}
+
+/* Cyber Vault - light theme.
+   Every colour, radius and shadow lives here, so the look can be changed in one place. */
+
+.root {
+    -fx-font-family: "Plus Jakarta Sans";
+    -fx-font-size: 13px;
+}
+
+.brand, .page-title, .stat-value, .card-label, .stat-label, .sidebar-label {
+    -fx-font-family: "Space Grotesk";
+}
+
+/* The window: a white rounded card floating on a soft tinted background. */
+.app-background {
+    -fx-background-color: #e6dbc6;
+}
+
+.app-shell {
+    -fx-background-color: #f5eee0;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(72, 58, 36, 0.12), 28, 0.05, 0, 10);
+}
+
+/* Top bar */
+.top-bar {
+    -fx-background-color: #f5eee0;
+    -fx-padding: 16 26 16 26;
+    -fx-background-radius: 20 20 0 0;
+    -fx-border-color: transparent transparent #ece4d2 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.brand {
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.user-name {
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.user-id {
+    -fx-text-fill: #968c78;
+    -fx-font-size: 11px;
+}
+
+.role-chip {
+    -fx-background-radius: 20;
+    -fx-padding: 4 11 4 11;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.role-chip-admin {
+    -fx-background-color: #e1eee0;
+    -fx-text-fill: #17694f;
+}
+
+.role-chip-user {
+    -fx-background-color: #e8eef1;
+    -fx-text-fill: #4e6a7c;
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #fbf7ee;
+    -fx-padding: 22 14 18 14;
+    -fx-border-color: transparent #ece4d2 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-label {
+    -fx-text-fill: #a49a86;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 4 10;
+}
+
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6d7166;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 0 12 0 12;
+    -fx-cursor: hand;
+}
+
+.nav-item:hover {
+    -fx-background-color: #f6f0e2;
+    -fx-text-fill: #1c2b26;
+}
+
+.nav-item.active {
+    -fx-background-color: #e1eee0;
+    -fx-text-fill: #17694f;
+}
+
+.nav-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #7b8d99;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.nav-item:hover .nav-icon {
+    -fx-stroke: #5f7c8f;
+}
+
+.nav-item.active .nav-icon {
+    -fx-stroke: #1f8a6a;
+}
+
+/* Content area */
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+}
+
+.content-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.content-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+
+.content-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #ded5c1;
+    -fx-background-radius: 6;
+}
+
+.page-title {
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* Cards */
+.card {
+    -fx-background-color: #fbf7ee;
+    -fx-background-radius: 18;
+    -fx-border-color: #ece4d2;
+    -fx-border-radius: 18;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(72, 58, 36, 0.05), 14, 0.03, 0, 5);
+}
+
+.card-label {
+    -fx-text-fill: #a49a86;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.stat-card {
+    -fx-background-color: #fbf7ee;
+    -fx-background-radius: 18;
+    -fx-border-color: #ece4d2;
+    -fx-border-radius: 18;
+    -fx-padding: 20 22 20 22;
+    -fx-effect: dropshadow(gaussian, rgba(72, 58, 36, 0.05), 14, 0.03, 0, 5);
+}
+
+.stat-label {
+    -fx-text-fill: #a49a86;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+}
+
+.muted {
+    -fx-text-fill: #6d7166;
+}
+
+.small-muted {
+    -fx-text-fill: #968c78;
+    -fx-font-size: 11px;
+}
+
+/* Fields */
+.field {
+    -fx-background-color: #fbf7ee;
+    -fx-text-fill: #1c2b26;
+    -fx-prompt-text-fill: #a49a86;
+    -fx-border-color: #e6ddc9;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 0 14 0 14;
+    -fx-font-size: 13px;
+}
+
+.field:focused {
+    -fx-border-color: #2f9d7a;
+    -fx-effect: dropshadow(gaussian, rgba(47, 157, 122, 0.20), 6, 0, 0, 0);
+}
+
+/* Buttons */
+.btn-primary {
+    -fx-background-color: #2f9d7a;
+    -fx-text-fill: #fdfaf4;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 0 20 0 20;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #2a8e6e;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #237a5f;
+}
+
+.btn-secondary {
+    -fx-background-color: #fbf7ee;
+    -fx-text-fill: #43443a;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-color: #e6ddc9;
+    -fx-border-radius: 12;
+    -fx-padding: 0 18 0 18;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #f5efe2;
+}
+
+.btn-secondary:pressed {
+    -fx-background-color: #f1ebde;
+}
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6d7166;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-color: #e6ddc9;
+    -fx-border-radius: 12;
+    -fx-padding: 0 18 0 18;
+    -fx-cursor: hand;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: #f6f0e2;
+    -fx-text-fill: #1c2b26;
+}
+
+.btn-ghost:pressed {
+    -fx-background-color: #efe8d8;
+}
+
+.btn-danger {
+    -fx-background-color: #fbf7ee;
+    -fx-text-fill: #b4413a;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-color: #f1d6d2;
+    -fx-border-radius: 12;
+    -fx-padding: 0 18 0 18;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #fdf6f5;
+}
+
+.btn-danger:pressed {
+    -fx-background-color: #f8e9e6;
+}
+
+/* The pie in My Vault */
+.vault-pie .chart-pie {
+    -fx-border-color: #fbf7ee;
+    -fx-border-width: 2;
+}
+
+.default-color0.chart-pie {
+    -fx-pie-color: #2f9d7a;
+}
+
+.default-color1.chart-pie {
+    -fx-pie-color: #cfe3da;
+}
+
+/* ---------- Login and register screens ---------- */
+.root-pane {
+    -fx-background-color: #efe7d7;
+}
+
+.brand-panel {
+    -fx-background-color: #fbf7ee;
+    -fx-border-color: transparent #ece4d2 transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.brand-title {
+    -fx-font-family: "Space Grotesk";
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.brand-tag {
+    -fx-text-fill: #6d7166;
+    -fx-font-size: 13px;
+}
+
+.brand-foot {
+    -fx-text-fill: #a49a86;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.form-side {
+    -fx-padding: 36;
+}
+
+.card-title {
+    -fx-font-family: "Space Grotesk";
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.card-sub {
+    -fx-text-fill: #6d7166;
+    -fx-font-size: 12px;
+}
+
+.field-label {
+    -fx-text-fill: #a49a86;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.primary-btn {
+    -fx-background-color: #2f9d7a;
+    -fx-text-fill: #fdfaf4;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-padding: 0 20 0 20;
+    -fx-cursor: hand;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #2a8e6e;
+}
+
+.primary-btn:pressed {
+    -fx-background-color: #237a5f;
+}
+
+.link-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1f8a6a;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.link-btn:hover {
+    -fx-text-fill: #17694f;
+}
+
+.result-box {
+    -fx-background-color: #edf1e1;
+    -fx-background-radius: 14;
+    -fx-border-color: #cfe7dc;
+    -fx-border-radius: 14;
+    -fx-padding: 20;
+}
+
+.result-title {
+    -fx-font-family: "Space Grotesk";
+    -fx-text-fill: #17694f;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.result-id {
+    -fx-font-family: "Space Grotesk";
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Tables, logs, dialogs ---------- */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #e9e1ce;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 2;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f5efe2;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 38;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #5f7c8f;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 0 10 0 10;
+}
+
+.table-row-cell {
+    -fx-background-color: #fbf7ee;
+    -fx-border-color: transparent transparent #f2ecdf transparent;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-row-cell:filled:selected,
+.table-row-cell:filled:hover {
+    -fx-background-color: #edf1e1;
+}
+
+.table-cell {
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 12px;
+    -fx-padding: 0 10 0 10;
+    -fx-alignment: center-left;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #968c78;
+    -fx-font-size: 12px;
+}
+
+.log-area {
+    -fx-control-inner-background: #f7f2e7;
+    -fx-background-color: #f7f2e7;
+    -fx-text-fill: #43443a;
+    -fx-border-color: #e9e1ce;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-font-size: 12px;
+}
+
+.log-area .content {
+    -fx-background-color: #f7f2e7;
+    -fx-background-radius: 12;
+}
+
+.dialog-pane {
+    -fx-background-color: #fbf7ee;
+    -fx-border-color: #e6ddc9;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+}
+
+.dialog-pane .content.label {
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 13px;
+    -fx-padding: 18;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: transparent;
+}
+
+.dialog-pane .button {
+    -fx-background-color: #2f9d7a;
+    -fx-text-fill: #fdfaf4;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 7 18 7 18;
+    -fx-cursor: hand;
+}
+
+/* ---------- Sidebar selection ---------- */
+.nav-indicator {
+    -fx-background-color: #e1eee0;
+    -fx-background-radius: 12;
+}
+
+.nav-item.active {
+    -fx-background-color: transparent;
+    -fx-text-fill: #17694f;
+}
+
+/* ---------- Account state chips ---------- */
+.chip {
+    -fx-background-radius: 20;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.chip-active {
+    -fx-background-color: #e1eee0;
+    -fx-text-fill: #17694f;
+}
+
+.chip-pending {
+    -fx-background-color: #e8eef1;
+    -fx-text-fill: #4e6a7c;
+}
+
+.chip-offboarded {
+    -fx-background-color: #eae3d6;
+    -fx-text-fill: #6d7166;
+}
+
+.chip-locked {
+    -fx-background-color: #f8ecea;
+    -fx-text-fill: #a4443c;
+}
+
+.account-row {
+    -fx-background-color: #fbf7ee;
+    -fx-background-radius: 14;
+    -fx-border-color: #ece4d2;
+    -fx-border-radius: 14;
+    -fx-padding: 12 16 12 16;
+}
+
+.account-name {
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.empty-state {
+    -fx-text-fill: #968c78;
+    -fx-font-size: 12px;
+}
+
+/* ---------- Lock overlay ---------- */
+.lock-overlay {
+    -fx-background-color: rgba(233, 224, 207, 0.90);
+}
+
+.lock-title {
+    -fx-font-family: "Space Grotesk";
+    -fx-text-fill: #1c2b26;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.lock-sub {
+    -fx-text-fill: #6d7166;
+    -fx-font-size: 14px;
+}
+
+.lock-field {
+    -fx-background-color: #fbf7ee;
+    -fx-text-fill: #1c2b26;
+    -fx-prompt-text-fill: #a49a86;
+    -fx-border-color: #ded5c1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 0 18 0 18;
+    -fx-font-size: 15px;
+}
+
+.lock-field:focused {
+    -fx-border-color: #2f9d7a;
+}
+
+.lock-btn {
+    -fx-background-color: #2f9d7a;
+    -fx-text-fill: #fdfaf4;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+
+.lock-btn:hover {
+    -fx-background-color: #2a8e6e;
+}
+
+.lock-btn:pressed {
+    -fx-background-color: #237a5f;
+}
+
+/* ---------- Small extras ---------- */
+.popup-list {
+    -fx-background-color: #fbf7ee;
+    -fx-border-color: #e6ddc9;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(72, 58, 36, 0.12), 16, 0.05, 0, 6);
+}
+
+.copied {
+    -fx-background-color: #17694f;
+    -fx-text-fill: #fdfaf4;
+}
+
+.lookup-row {
+    -fx-padding: 6 6 10 6;
+    -fx-background-color: #f5efe2;
+    -fx-background-radius: 12;
+}
+
+.dialog-error {
+    -fx-border-color: #f1d6d2;
+}
+
+.dialog-error .button {
+    -fx-background-color: #b4413a;
+}
+
+.lock-card {
+    -fx-background-color: #fbf7ee;
+    -fx-background-radius: 22;
+    -fx-border-color: #e9e1ce;
+    -fx-border-radius: 22;
+    -fx-padding: 36 44 36 44;
+    -fx-effect: dropshadow(gaussian, rgba(72, 58, 36, 0.16), 30, 0.06, 0, 12);
+}

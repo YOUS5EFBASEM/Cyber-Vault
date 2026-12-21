@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.effect.DropShadow?>
+
+<StackPane prefHeight="720.0" prefWidth="1100.0" styleClass="app-background" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vault.client.DashboardController">
+    <padding><Insets top="16.0" right="16.0" bottom="16.0" left="16.0" /></padding>
+    <children>
+        <BorderPane fx:id="shellBox" styleClass="app-shell">
+
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="14.0" prefHeight="74.0" styleClass="top-bar">
+                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                        <ImageView fitWidth="26.0" fitHeight="26.0" preserveRatio="true" smooth="true">
+                            <image><Image url="@images/mark-256.png" /></image>
+                        </ImageView>
+                        <Label text="Cyber Vault" styleClass="brand" />
+                    </HBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <VBox alignment="CENTER_RIGHT" spacing="1.0">
+                        <Label fx:id="userNameLabel" text="Signed in" styleClass="user-name" />
+                        <Label fx:id="userIdLabel" text="ID: EMP-0000" styleClass="user-id" />
+                    </VBox>
+                    <Label fx:id="roleLabel" text="Employee" styleClass="role-chip, role-chip-user" />
+                    <Button fx:id="lockScreenBtn" text="Lock" prefHeight="40.0" prefWidth="88.0" styleClass="btn-ghost" />
+                    <Button fx:id="logoutBtn" text="Sign Out" prefHeight="40.0" prefWidth="104.0" styleClass="btn-ghost" />
+                </HBox>
+            </top>
+
+            <center>
+                <HBox>
+                    <VBox fx:id="sideMenuBox" prefWidth="240.0" minWidth="240.0" maxWidth="240.0" spacing="6.0" styleClass="sidebar">
+                        <Label text="MENU" styleClass="sidebar-label" />
+                        <StackPane alignment="TOP_LEFT">
+                            <children>
+                                <Region fx:id="navIndicator" styleClass="nav-indicator" maxWidth="Infinity" prefHeight="46.0" maxHeight="46.0" translateY="0.0" />
+                                <VBox fx:id="navBox" spacing="4.0">
+                                    <Button fx:id="personalSpaceBtn" text="My Vault" maxWidth="Infinity" prefHeight="46.0" alignment="CENTER_LEFT" graphicTextGap="12.0" styleClass="nav-item">
+                                        <graphic><SVGPath styleClass="nav-icon" content="M4 9.5h16V20H4z M8 9.5V7a4 4 0 0 1 8 0v2.5 M12 13.5v3" /></graphic>
+                                    </Button>
+                                    <Button fx:id="companySpaceBtn" text="Company Vault" maxWidth="Infinity" prefHeight="46.0" alignment="CENTER_LEFT" graphicTextGap="12.0" styleClass="nav-item">
+                                        <graphic><SVGPath styleClass="nav-icon" content="M4 20V5.5h8.5V20 M12.5 10.5H20V20 M7 9.5h2 M7 13.5h2 M7 17h2 M15.5 14h2 M15.5 17.5h2" /></graphic>
+                                    </Button>
+                                    <Button fx:id="accountsMenuBtn" text="Accounts" maxWidth="Infinity" prefHeight="46.0" alignment="CENTER_LEFT" graphicTextGap="12.0" visible="false" managed="false" styleClass="nav-item">
+                                        <graphic><SVGPath styleClass="nav-icon" content="M9 11.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z M3.5 19.5c0-3.1 2.5-5.2 5.5-5.2s5.5 2.1 5.5 5.2 M16 12.6a2.6 2.6 0 1 0 0-5.2 M16.5 14.6c2.2.4 4 2.2 4 4.9" /></graphic>
+                                    </Button>
+                                    <Button fx:id="permissionsMenuBtn" text="Permissions" maxWidth="Infinity" prefHeight="46.0" alignment="CENTER_LEFT" graphicTextGap="12.0" visible="false" managed="false" styleClass="nav-item">
+                                        <graphic><SVGPath styleClass="nav-icon" content="M12 3.5l7 2.8v5.4c0 4.3-2.9 7.2-7 8.8-4.1-1.6-7-4.5-7-8.8V6.3z M9 12l2.2 2.2L15.5 10" /></graphic>
+                                    </Button>
+                                    <Button fx:id="auditLogBtn" text="Log" maxWidth="Infinity" prefHeight="46.0" alignment="CENTER_LEFT" graphicTextGap="12.0" visible="false" managed="false" styleClass="nav-item">
+                                        <graphic><SVGPath styleClass="nav-icon" content="M5 7.5h14 M5 12h14 M5 16.5h9" /></graphic>
+                                    </Button>
+                                    <Button fx:id="changePassMenuBtn" text="Settings" maxWidth="Infinity" prefHeight="46.0" alignment="CENTER_LEFT" graphicTextGap="12.0" styleClass="nav-item">
+                                        <graphic><SVGPath styleClass="nav-icon" content="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z M12 3.6v2.6 M12 17.8v2.6 M3.6 12h2.6 M17.8 12h2.6 M6.4 6.4l1.9 1.9 M15.7 15.7l1.9 1.9 M17.6 6.4l-1.9 1.9 M8.3 15.7l-1.9 1.9" /></graphic>
+                                    </Button>
+                                </VBox>
+                            </children>
+                        </StackPane>
+                        <Region VBox.vgrow="ALWAYS" prefHeight="20.0" />
+                    </VBox>
+
+                    <ScrollPane fx:id="contentScroll" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" HBox.hgrow="ALWAYS" minWidth="0.0" styleClass="content-scroll">
+                    <content>
+                    <VBox fx:id="contentAreaBox" spacing="22.0">
+                        <padding><Insets bottom="28.0" left="35.0" right="35.0" top="26.0" /></padding>
+
+                        <Label fx:id="currentSpaceLabel" text="My Vault" styleClass="page-title" />
+
+                        <HBox fx:id="dashboardStatsBox" spacing="16.0" alignment="CENTER_LEFT" prefHeight="112.0">
+                            <VBox styleClass="stat-card" minWidth="0.0" prefHeight="112.0" alignment="CENTER_LEFT" spacing="2.0" HBox.hgrow="ALWAYS">
+                                <Label text="MY PASSWORDS" styleClass="stat-label" />
+                                <Label fx:id="personalCountLabel" text="0" styleClass="stat-value" />
+                            </VBox>
+                            <VBox styleClass="stat-card" minWidth="0.0" prefHeight="112.0" alignment="CENTER_LEFT" spacing="2.0" HBox.hgrow="ALWAYS">
+                                <Label text="SHARED WITH ME" styleClass="stat-label" />
+                                <Label fx:id="sharedCountLabel" text="0" styleClass="stat-value" />
+                            </VBox>
+                        </HBox>
+
+                        <VBox fx:id="accountsPageBox" spacing="18.0" visible="false" managed="false">
+                            <VBox fx:id="pendingAccountsCard" spacing="14.0" styleClass="card">
+                                <Label text="ACCOUNTS IN THIS VAULT" styleClass="card-label" />
+                                <Label text="Everyone with an account, and where they stand. A sign-up waits here until you activate or reject it. Locking an account stops that person signing in until you unlock it. Offboarding takes back every shared password they had and closes the account for good. Passwords are only stored in a scrambled form that cannot be turned back, so they cannot be shown here or handed back to anyone." styleClass="muted" wrapText="true" />
+                                <VBox fx:id="pendingAccountsList" spacing="8.0" />
+                            </VBox>
+                        </VBox>
+
+                        <VBox fx:id="mainContentBox" spacing="18.0">
+
+                            <VBox fx:id="searchBox" spacing="10.0" styleClass="card">
+                                <Label text="SEARCH PASSWORDS" styleClass="card-label" />
+                                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                    <TextField fx:id="searchWebsiteField" promptText="Enter website name..." prefHeight="44.0" prefWidth="460.0" styleClass="field" />
+                                    <Button fx:id="searchBtn" text="Search" prefHeight="44.0" prefWidth="120.0" styleClass="btn-primary" />
+                                </HBox>
+                            </VBox>
+
+                            <VBox fx:id="terminalBox" spacing="14.0" styleClass="card" visible="false" managed="false">
+                                <Label text="PASSWORD DETAILS" styleClass="card-label" />
+                                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                    <TextField fx:id="usernameDisplayField" editable="false" prefHeight="44.0" prefWidth="220.0" styleClass="field" />
+                                    <PasswordField fx:id="passwordDisplayField" editable="false" prefHeight="44.0" prefWidth="220.0" styleClass="field" />
+                                    <Button fx:id="copyUserBtn" text="Copy Username" prefHeight="44.0" prefWidth="140.0" styleClass="btn-secondary" />
+                                    <Button fx:id="injectBtn" text="Copy Password" prefHeight="44.0" prefWidth="140.0" styleClass="btn-primary" />
+                                </HBox>
+                                <HBox alignment="CENTER_RIGHT">
+                                    <Button fx:id="deleteEntryBtn" text="Delete This Password" prefHeight="42.0" prefWidth="190.0" styleClass="btn-danger" />
+                                </HBox>
+                            </VBox>
+
+                            <VBox fx:id="insertionBox" spacing="14.0" styleClass="card">
+                                <Label text="ADD OR UPDATE PASSWORD" styleClass="card-label" />
+                                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                    <TextField fx:id="newWebsiteField" promptText="Website Name" prefHeight="44.0" prefWidth="200.0" styleClass="field" />
+                                    <TextField fx:id="newUsernameField" promptText="Username / Email" prefHeight="44.0" prefWidth="200.0" styleClass="field" />
+                                    <PasswordField fx:id="newPasswordField" promptText="Password" prefHeight="44.0" prefWidth="200.0" styleClass="field" />
+                                    <Button fx:id="saveRecordBtn" text="Save" prefHeight="44.0" prefWidth="110.0" styleClass="btn-primary" />
+                                </HBox>
+                            </VBox>
+
+                        </VBox>
+
+                        <VBox fx:id="permissionsPageBox" spacing="18.0" visible="false" managed="false">
+
+                            <VBox fx:id="grantBox" spacing="14.0" styleClass="card">
+                                <Label text="MANAGE SHARED ACCESS" styleClass="card-label" />
+                                <Label text="Give one person access to one shared password, or take it back." styleClass="muted" wrapText="true" />
+                                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                    <TextField fx:id="grantEmpIdField" promptText="Employee ID (e.g. EMP-1234)" prefHeight="44.0" prefWidth="210.0" styleClass="field" />
+                                    <TextField fx:id="grantWebsiteField" promptText="Website Name" prefHeight="44.0" prefWidth="210.0" styleClass="field" />
+                                    <Button fx:id="grantBtn" text="Give Access" prefHeight="44.0" prefWidth="130.0" styleClass="btn-primary" />
+                                    <Button fx:id="revokeBtn" text="Remove Access" prefHeight="44.0" prefWidth="150.0" styleClass="btn-secondary" />
+                                </HBox>
+                            </VBox>
+
+                            <VBox fx:id="accessAuditBox" spacing="14.0" styleClass="card">
+                                <Label text="WHO HAS ACCESS TO A WEBSITE" styleClass="card-label" />
+                                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                    <TextField fx:id="accessAuditWebsiteField" promptText="Enter Website Name..." prefHeight="44.0" prefWidth="340.0" styleClass="field" />
+                                    <Button fx:id="auditAccessBtn" text="View Access" prefHeight="44.0" prefWidth="140.0" styleClass="btn-primary" />
+                                </HBox>
+                                <TableView fx:id="accessAuditTable" prefHeight="240.0">
+                                    <columns>
+                                        <TableColumn fx:id="auditIdCol" text="Employee ID" prefWidth="150.0" />
+                                        <TableColumn fx:id="auditNameCol" text="Full Name" prefWidth="260.0" />
+                                        <TableColumn fx:id="auditTimeCol" text="Access Given At" prefWidth="230.0" />
+                                    </columns>
+                                </TableView>
+                            </VBox>
+
+                        </VBox>
+
+                        <VBox fx:id="auditLogBox" spacing="18.0" visible="false" managed="false">
+                            <VBox spacing="14.0" styleClass="card">
+                                <HBox alignment="CENTER_LEFT" spacing="12">
+                                    <Label text="SYSTEM LOGS" styleClass="card-label" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button fx:id="refreshLogsBtn" text="Refresh" prefHeight="36.0" prefWidth="104.0" styleClass="btn-secondary" />
+                                </HBox>
+                                <TextArea fx:id="auditLogArea" editable="false" prefHeight="260.0" wrapText="true" styleClass="log-area" />
+                            </VBox>
+
+                            <VBox spacing="14.0" styleClass="card">
+                                <Label text="ADD NEW EMPLOYEE" styleClass="card-label" />
+                                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                                    <TextField fx:id="adminCreateNameField" promptText="Full Name" prefHeight="44.0" prefWidth="240.0" styleClass="field" />
+                                    <TextField fx:id="adminCreatePassField" promptText="Default Password" prefHeight="44.0" prefWidth="240.0" styleClass="field" />
+                                    <Button fx:id="adminCreateUserBtn" text="Create User" prefHeight="44.0" prefWidth="140.0" styleClass="btn-primary" />
+                                </HBox>
+                            </VBox>
+
+                            <VBox spacing="14.0" styleClass="card">
+                                <Label text="FREEZE THE WHOLE VAULT" styleClass="card-label" />
+                                <Label text="This closes the vault for every employee at once, not just you. Use it when something looks wrong, then open it again when it is safe." styleClass="muted" wrapText="true" />
+                                <Button fx:id="panicBtn" text="LOCK SYSTEM" prefHeight="44.0" prefWidth="200.0" visible="false" managed="false" styleClass="btn-danger" />
+                            </VBox>
+                        </VBox>
+
+                        <VBox fx:id="changePasswordBox" spacing="18.0" visible="false" managed="false">
+                            <VBox spacing="14.0" styleClass="card">
+                                <Label text="CHANGE ACCOUNT PASSWORD" styleClass="card-title" />
+                                <Label text="Your passwords stay exactly as they are. Only the password that opens this account changes." styleClass="muted" wrapText="true" />
+                                <VBox spacing="12.0" maxWidth="420.0">
+                                    <PasswordField fx:id="currentPassField" promptText="Current Password" prefHeight="44.0" styleClass="field" />
+                                    <PasswordField fx:id="newPassField" promptText="New Password" prefHeight="44.0" styleClass="field" />
+                                    <PasswordField fx:id="confirmPassField" promptText="Confirm New Password" prefHeight="44.0" styleClass="field" />
+                                    <Button fx:id="submitPassChangeBtn" text="Update Password" prefHeight="44.0" styleClass="btn-primary" />
+                                </VBox>
+                            </VBox>
+                        </VBox>
+
+                    </VBox>
+                    </content>
+                    </ScrollPane>
+                </HBox>
+            </center>
+        </BorderPane>
+
+        <VBox fx:id="ghostLockOverlay" alignment="CENTER" visible="false" managed="false" styleClass="lock-overlay">
+            <VBox alignment="CENTER" spacing="16.0" maxWidth="470.0" maxHeight="-Infinity" styleClass="lock-card">
+                <Label text="SCREEN LOCKED" styleClass="lock-title" />
+                <Label text="The screen is locked. Enter your account password to open it again." styleClass="lock-sub" wrapText="true" textAlignment="CENTER" prefWidth="380.0" minHeight="-Infinity" />
+                <PasswordField fx:id="ghostUnlockField" promptText="Account password..." prefHeight="50.0" prefWidth="380.0" maxWidth="380.0" styleClass="lock-field" />
+                <Button fx:id="ghostUnlockBtn" text="UNLOCK SCREEN" prefHeight="50.0" prefWidth="380.0" maxWidth="380.0" styleClass="lock-btn" />
+            </VBox>
+        </VBox>
+
+    </children>
+</StackPane>

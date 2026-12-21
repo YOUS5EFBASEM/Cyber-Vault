@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.geometry.Insets?>
+        <?import javafx.scene.image.Image?>
+        <?import javafx.scene.image.ImageView?>
+        <?import javafx.scene.control.Button?>
+        <?import javafx.scene.control.Label?>
+        <?import javafx.scene.control.PasswordField?>
+        <?import javafx.scene.control.RadioButton?>
+        <?import javafx.scene.control.TextField?>
+        <?import javafx.scene.control.ToggleGroup?>
+        <?import javafx.scene.layout.AnchorPane?>
+        <?import javafx.scene.layout.HBox?>
+        <?import javafx.scene.layout.Region?>
+        <?import javafx.scene.layout.StackPane?>
+        <?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane" prefHeight="620.0" prefWidth="900.0" styleClass="root-pane" stylesheets="@vault.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="vault.client.LoginController">
+    <HBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <VBox minWidth="340.0" prefWidth="340.0" spacing="18.0" styleClass="brand-panel">
+            <padding>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0"/>
+            </padding>
+            <ImageView fitWidth="60.0" fitHeight="60.0" preserveRatio="true" smooth="true">
+                            <image><Image url="@images/mark-256.png" /></image>
+                        </ImageView>
+            <Label styleClass="brand-title" text="CYBER VAULT" wrapText="true"/>
+            <Label styleClass="brand-tag" text="Your credentials, sealed on this machine." wrapText="true"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label styleClass="brand-foot" text="LOCAL ENCRYPTION / v2.0"/>
+        </VBox>
+
+        <StackPane HBox.hgrow="ALWAYS" styleClass="form-side">
+            <VBox fx:id="containerBox" alignment="CENTER" maxWidth="400.0" prefWidth="380.0" spacing="18.0" styleClass="card">
+                <Label styleClass="card-title" text="SIGN IN"/>
+                <Label styleClass="card-sub" text="Use your credentials to continue."/>
+
+
+                <VBox fx:id="empBox" alignment="CENTER" spacing="14.0">
+                    <VBox spacing="6.0">
+                        <Label styleClass="field-label" text="EMPLOYEE ID"/>
+                        <TextField fx:id="empIdField" prefHeight="44.0" prefWidth="320.0" promptText="4 digits, for example 3142" styleClass="field"/>
+                    </VBox>
+                    <VBox spacing="6.0">
+                        <Label styleClass="field-label" text="PASSWORD"/>
+                        <PasswordField fx:id="empPassField" prefHeight="44.0" prefWidth="320.0" styleClass="field"/>
+                    </VBox>
+                    <Button fx:id="empLoginBtn" prefHeight="44.0" prefWidth="320.0" styleClass="primary-btn" text="SIGN IN"/>
+                    <Button fx:id="registerBtn" styleClass="link-btn" text="CREATE ACCOUNT"/>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </HBox>
+</AnchorPane>

@@ -1,0 +1,38 @@
+# Build output
+target/
+build/
+out/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse / NetBeans
+.classpath
+.project
+.settings/
+nbproject/private/
+
+# Maven wrapper downloads and logs
+.mvn/wrapper/maven-wrapper.jar
+*.log
+
+# Runtime data: accounts, vault files, the audit log and the TLS material.
+# These belong to the machine, never to the repository.
+.vaultsecurity/
+**/.vaultsecurity/
+users.txt
+user_keys.txt
+personal_vault.txt
+company_vault.txt
+company_keys.txt
+permissions.txt
+audit_log.txt
+*.p12
+*.jks
+
+# OS noise
+.DS_Store
+Thumbs.db
