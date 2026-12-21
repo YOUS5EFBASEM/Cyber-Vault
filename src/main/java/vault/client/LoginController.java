@@ -183,7 +183,7 @@ public class LoginController {
         try {
             Parent root = FXMLLoader.load(getClass().getResource("RegisterView.fxml"));
             Stage stage = (Stage) registerBtn.getScene().getWindow();
-            stage.setScene(new Scene(root, 520, 700));
+            stage.setScene(new Scene(WindowChrome.wrap(stage, root), 520, WindowChrome.heightWithBar(700)));
         } catch (Exception e) {
             e.printStackTrace();
             showAlert("Navigation Error", "Unable to open the registration screen.", true);
@@ -211,12 +211,13 @@ public class LoginController {
             clearPasswords();
 
             Stage stage = (Stage) empLoginBtn.getScene().getWindow();
-            Scene dashboardScene = new Scene(root, MainApp.DASHBOARD_WIDTH, MainApp.DASHBOARD_HEIGHT);
+            double height = WindowChrome.heightWithBar(MainApp.DASHBOARD_HEIGHT);
+            Scene dashboardScene = new Scene(WindowChrome.wrap(stage, root), MainApp.DASHBOARD_WIDTH, height);
             stage.setScene(dashboardScene);
             stage.setMinWidth(MainApp.DASHBOARD_WIDTH);
-            stage.setMinHeight(MainApp.DASHBOARD_HEIGHT);
+            stage.setMinHeight(height);
             stage.setWidth(MainApp.DASHBOARD_WIDTH);
-            stage.setHeight(MainApp.DASHBOARD_HEIGHT);
+            stage.setHeight(height);
             stage.centerOnScreen();
             stage.show();
         } catch (Exception e) {

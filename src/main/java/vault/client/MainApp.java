@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import vault.security.AESCipher;
 
 import java.io.IOException;
@@ -30,11 +31,13 @@ public class MainApp extends Application {
 
             FXMLLoader loader = new FXMLLoader(fxmlLocation);
             Parent root = loader.load();
-            Scene scene = new Scene(root, LOGIN_WIDTH, LOGIN_HEIGHT);
+            primaryStage.initStyle(StageStyle.UNDECORATED);
+            Scene scene = new Scene(WindowChrome.wrap(primaryStage, root),
+                    LOGIN_WIDTH, WindowChrome.heightWithBar(LOGIN_HEIGHT));
 
             primaryStage.setTitle("Cyber Vault - Secure Access Terminal");
             primaryStage.setMinWidth(LOGIN_WIDTH);
-            primaryStage.setMinHeight(LOGIN_HEIGHT);
+            primaryStage.setMinHeight(WindowChrome.heightWithBar(LOGIN_HEIGHT));
             primaryStage.setResizable(true);
             primaryStage.setScene(scene);
             Branding.applyWindowIcon(primaryStage);

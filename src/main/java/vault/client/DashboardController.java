@@ -17,6 +17,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -43,6 +44,7 @@ import vault.client.ApiClient.ApiException;
 import vault.security.AccountKeyManager;
 import vault.security.AESCipher;
 import vault.security.CipherMechanism;
+import vault.security.PasswordGenerator;
 import vault.security.WrongPasswordException;
 
 import java.net.URL;
@@ -62,6 +64,8 @@ public class DashboardController {
     @FXML private VBox accountsPageBox, permissionsPageBox;
     @FXML private PasswordField ghostUnlockField, currentPassField, newPassField, confirmPassField, passwordDisplayField, newPasswordField;
     @FXML private Button ghostUnlockBtn, personalSpaceBtn, companySpaceBtn, logoutBtn, changePassMenuBtn, auditLogBtn, refreshLogsBtn, submitPassChangeBtn, searchBtn, copyUserBtn, injectBtn, deleteEntryBtn, saveRecordBtn, grantBtn, revokeBtn, panicBtn;
+    @FXML private Button generatePasswordBtn, copyGeneratedBtn;
+    @FXML private ComboBox<String> passwordLengthBox;
     @FXML private Button accountsMenuBtn, permissionsMenuBtn, lockScreenBtn;
     @FXML private Label roleLabel, userIdLabel, userNameLabel, currentSpaceLabel, personalCountLabel, sharedCountLabel;
     @FXML private TextArea auditLogArea;
@@ -1051,6 +1055,16 @@ public class DashboardController {
         saveRecordBtn.setOnAction(e -> {
             saveRecord();
         });
+        if (passwordLengthBox != null) {
+            passwordLengthBox.getItems().addAll("12", "16", "20", "24", "32");
+            passwordLengthBox.setValue("16");
+        }
+        if (generatePasswordBtn != null) {
+            generatePasswordBtn.setOnAction(e -> fillInAGeneratedPassword());
+        }
+        if (copyGeneratedBtn != null) {
+            copyGeneratedBtn.setOnAction(e -> copyToClipboard(newPasswordField.getText(), false));
+        }
         grantBtn.setOnAction(e -> {
             grantAccess();
         });
@@ -1384,6 +1398,21 @@ public class DashboardController {
         terminalBox.setVisible(false);
         terminalBox.setManaged(false);
         showRedAlert("Unlock Failed", "That password does not unlock this entry.");
+    }
+
+    /** Fills the password box with a fresh strong password at the length the person picked. */
+    private void fillInAGeneratedPassword() {
+        int length = 16;
+        String choice = passwordLengthBox == null ? null : passwordLengthBox.getValue();
+        if (choice != null) {
+            String digits = choice.replaceAll("[^0-9]", "");
+            if (!digits.isEmpty()) {
+                length = Integer.parseInt(digits);
+            }
+        }
+        newPasswordField.setText(PasswordGenerator.generate(length));
+        newPasswordField.requestFocus();
+        newPasswordField.positionCaret(newPasswordField.getText().length());
     }
 
     private void saveRecord() {
@@ -1817,12 +1846,15 @@ public class DashboardController {
                 apiClient.close();
             }
             Stage stage = (Stage) logoutBtn.getScene().getWindow();
-            Scene loginScene = new Scene(new FXMLLoader(getClass().getResource("LoginView.fxml")).load(), MainApp.LOGIN_WIDTH, MainApp.LOGIN_HEIGHT);
+            double height = WindowChrome.heightWithBar(MainApp.LOGIN_HEIGHT);
+            Scene loginScene = new Scene(WindowChrome.wrap(stage,
+                    new FXMLLoader(getClass().getResource("LoginView.fxml")).load()),
+                    MainApp.LOGIN_WIDTH, height);
             stage.setScene(loginScene);
             stage.setMinWidth(MainApp.LOGIN_WIDTH);
-            stage.setMinHeight(MainApp.LOGIN_HEIGHT);
+            stage.setMinHeight(height);
             stage.setWidth(MainApp.LOGIN_WIDTH);
-            stage.setHeight(MainApp.LOGIN_HEIGHT);
+            stage.setHeight(height);
             stage.centerOnScreen();
             stage.setTitle("Cyber Vault Login");
         } catch (Exception e) {

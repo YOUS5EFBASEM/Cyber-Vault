@@ -141,11 +141,12 @@ public class RegisterController {
             clearFields();
             Parent root = FXMLLoader.load(getClass().getResource("LoginView.fxml"));
             Stage stage = (Stage) backToLoginBtn.getScene().getWindow();
-            stage.setScene(new Scene(root, MainApp.LOGIN_WIDTH, MainApp.LOGIN_HEIGHT));
+            double height = WindowChrome.heightWithBar(MainApp.LOGIN_HEIGHT);
+            stage.setScene(new Scene(WindowChrome.wrap(stage, root), MainApp.LOGIN_WIDTH, height));
             stage.setMinWidth(MainApp.LOGIN_WIDTH);
-            stage.setMinHeight(MainApp.LOGIN_HEIGHT);
+            stage.setMinHeight(height);
             stage.setWidth(MainApp.LOGIN_WIDTH);
-            stage.setHeight(MainApp.LOGIN_HEIGHT);
+            stage.setHeight(height);
             stage.centerOnScreen();
             stage.setTitle("Cyber Vault - Secure Access Terminal");
         } catch (Exception e) {

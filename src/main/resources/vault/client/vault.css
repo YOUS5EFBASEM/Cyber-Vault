@@ -53,6 +53,71 @@
     -fx-font-family: "Space Grotesk";
 }
 
+/* The app's own title bar: it sits above the card, on the same tinted background, so the two read
+   as one surface. The bar is also the place to drag the window from. */
+.window-shell {
+    -fx-background-color: #e6dbc6;
+}
+
+.window-bar {
+    -fx-background-color: #e6dbc6;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 9;
+    -fx-padding: 0 10 0 16;
+    -fx-min-height: 40;
+    -fx-pref-height: 40;
+    -fx-max-height: 40;
+}
+
+.window-title {
+    -fx-font-family: "Space Grotesk";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1c2b26;
+}
+
+.window-btn {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+    -fx-min-width: 34;
+    -fx-pref-width: 34;
+    -fx-max-width: 34;
+    -fx-min-height: 26;
+    -fx-pref-height: 26;
+    -fx-max-height: 26;
+    -fx-cursor: hand;
+}
+
+.window-btn:hover {
+    -fx-background-color: rgba(28, 43, 38, 0.10);
+}
+
+.window-btn:pressed {
+    -fx-background-color: rgba(28, 43, 38, 0.18);
+}
+
+.window-btn .window-glyph {
+    -fx-fill: transparent;
+    -fx-stroke: #4a5a52;
+    -fx-stroke-width: 1.4;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.window-btn-close:hover {
+    -fx-background-color: #c8695f;
+}
+
+.window-btn-close:pressed {
+    -fx-background-color: #b3564d;
+}
+
+.window-btn-close:hover .window-glyph,
+.window-btn-close:pressed .window-glyph {
+    -fx-stroke: #ffffff;
+}
+
 /* The window: a white rounded card floating on a soft tinted background. */
 .app-background {
     -fx-background-color: #e6dbc6;

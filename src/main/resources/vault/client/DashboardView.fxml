@@ -15,12 +15,6 @@
 
             <top>
                 <HBox alignment="CENTER_LEFT" spacing="14.0" prefHeight="74.0" styleClass="top-bar">
-                    <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <ImageView fitWidth="26.0" fitHeight="26.0" preserveRatio="true" smooth="true">
-                            <image><Image url="@images/mark-256.png" /></image>
-                        </ImageView>
-                        <Label text="Cyber Vault" styleClass="brand" />
-                    </HBox>
                     <Region HBox.hgrow="ALWAYS" />
                     <VBox alignment="CENTER_RIGHT" spacing="1.0">
                         <Label fx:id="userNameLabel" text="Signed in" styleClass="user-name" />
@@ -121,6 +115,13 @@
                                     <PasswordField fx:id="newPasswordField" promptText="Password" prefHeight="44.0" prefWidth="200.0" styleClass="field" />
                                     <Button fx:id="saveRecordBtn" text="Save" prefHeight="44.0" prefWidth="110.0" styleClass="btn-primary" />
                                 </HBox>
+                                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                    <Label text="Length (characters)" styleClass="field-label" />
+                                    <ComboBox fx:id="passwordLengthBox" prefWidth="92.0" prefHeight="36.0" styleClass="field" />
+                                    <Button fx:id="generatePasswordBtn" text="Generate" prefHeight="36.0" prefWidth="110.0" styleClass="btn-secondary" />
+                                    <Button fx:id="copyGeneratedBtn" text="Copy" prefHeight="36.0" prefWidth="84.0" styleClass="btn-secondary" />
+                                    <Label text="Makes a strong password and fills it in for you." styleClass="muted" />
+                                </HBox>
                             </VBox>
 
                         </VBox>
@@ -182,6 +183,21 @@
                         </VBox>
 
                         <VBox fx:id="changePasswordBox" spacing="18.0" visible="false" managed="false">
+                            <VBox spacing="14.0" styleClass="card">
+                                <Label text="ABOUT THIS APP" styleClass="card-label" />
+                                <HBox spacing="14.0" alignment="CENTER_LEFT">
+                                    <ImageView fitWidth="44.0" fitHeight="44.0" preserveRatio="true" smooth="true">
+                                        <image><Image url="@images/mark-256.png" /></image>
+                                    </ImageView>
+                                    <VBox spacing="2.0">
+                                        <Label text="Cyber Vault" styleClass="card-title" />
+                                        <Label text="Version 2.0" styleClass="muted" />
+                                    </VBox>
+                                </HBox>
+                                <Label text="A password vault for one company's staff, kept on this computer." styleClass="muted" wrapText="true" />
+                                <Label text="MIT licence. The bundled fonts, Plus Jakarta Sans and Space Grotesk, are used under the SIL Open Font License." styleClass="muted" wrapText="true" />
+                            </VBox>
+
                             <VBox spacing="14.0" styleClass="card">
                                 <Label text="CHANGE ACCOUNT PASSWORD" styleClass="card-title" />
                                 <Label text="Your passwords stay exactly as they are. Only the password that opens this account changes." styleClass="muted" wrapText="true" />
